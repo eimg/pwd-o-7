@@ -15,7 +15,17 @@
 </head>
 <body>
     <div class="container" style="max-width: 600px">
-        <h1 class="h3 mt-4">Profile</h1>
+        <h1 class="h3 my-4">Profile</h1>
+
+        <?php if($user->photo): ?>
+            <img src="actions/photos/<?= $user->photo ?>" width="300" class="img-thumbnail">
+        <?php endif ?>
+
+        <form action="actions/upload.php" class="my-3 input-group" method="post" enctype="multipart/form-data">
+            <input type="file" name="photo" class="form-control">
+            <button class="btn btn-secondary">Upload</button>
+        </form>
+
         <ul class="list-group mt-4 mb-3">
             <li class="list-group-item">Name: <?= $user->name ?></li>
             <li class="list-group-item">Email: <?= $user->email ?></li>

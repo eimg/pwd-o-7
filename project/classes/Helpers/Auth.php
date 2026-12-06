@@ -11,6 +11,6 @@ class Auth
             return $_SESSION['user'];
         }
 
-        return false;
+        HTTP::redirect("/index.php", "auth=required");
     }
 }
