@@ -1,17 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Article List</title>
-</head>
-<body>
-    <h1>Article List</h1>
-    <ul>
-        @foreach($articles as $article)
-            <li>{{ $article['title'] }}</li>
-        @endforeach
-    </ul>
-</body>
-</html>
+<x-app-layout>
+    <div class="container max-w-lg mx-auto py-4">
+        @foreach ($articles as $article)
+        <div class="rounded p-6 bg-gray-200 dark:bg-gray-800 dark:text-gray-200 mb-3">
+            <b class="text-xl">{{ $article->title }}</b>
+            <div class="text-gray-600 dark:text-gray-400">
+                {{ $article->created_at->diffForHumans() }}
+            </div>
+            <p class="mt-3">
+                {{ $article->body }}
+            </p>
+        </div>
+    @endforeach
+    </div>
+</x-app-layout>
