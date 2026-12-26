@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"">
+</head>
+<body>
+    <nav class="navbar bg-dark navbar-dark">
+        <div class="container" style="max-width: 600px;">
+            <div class="navbar-brand">Category</div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px;">
+        <form action="" class="my-4 input-group">
+            <input type="text" class="form-control">
+            <button class="btn btn-dark">Add</button>
+        </form>
+
+        <ul class="list-group" id="list"></ul>
+    </div>
+
+    <script>
+        const api = "http://localhost:8000/api/categories";
+        const token = "1|RY1PFDUj4dGSD5g36thW03DfIFIJM0a41l2PdP9yb06de87d";
+        fetch(api, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
+        })
+        .then(res => res.json())
+        .then(data => data.map(item => createItem(item)));
+
+        document.querySelector("form").onsubmit = e => {
+            e.preventDefault();
+
+            const name = document.querySelector("input").value;
+            
+            fetch(api, {
+                method: 'POST',
+                body: JSON.stringify({ name }),
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                }
+            })
+            .then(res => res.json())
+            .then(item => createItem(item));
+
+            e.currentTarget.reset();
+        }
+
+        function createItem(item) {
+            const li = document.createElement("li");
+            li.classList.add("list-group-item");
+            li.textContent = item.name;
+
+            document.querySelector("#list").appendChild(li);
+        }
+    </script>
+</body>
+</html>
