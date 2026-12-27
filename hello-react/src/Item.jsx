@@ -14,6 +14,7 @@ export default function Item({ item, del, toggle }) {
 				onClick={() => toggle(item.id)}>
 				{item.done ? <UndoIcon color="success" /> : <DoneIcon />}
 			</IconButton>
+
 			<ListItemText primary={item.name} />
 
 			<IconButton onClick={() => del(item.id)}>

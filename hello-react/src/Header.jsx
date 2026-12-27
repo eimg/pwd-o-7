@@ -1,9 +1,31 @@
-import { AppBar, Toolbar, Typography } from "@mui/material";
+import { AppBar, IconButton, Toolbar, Typography } from "@mui/material";
+
+import {
+    LightMode as LightModeIcon,
+    DarkMode as DarkModeIcon,
+} from "@mui/icons-material";
+import { useContext } from "react";
+
+import { AppContext } from "./AppProvider";
 
 export default function Header() {
-    return <AppBar position="static">
-        <Toolbar>
-            <Typography>Todo</Typography>
-        </Toolbar>
-    </AppBar>
+    const { mode, setMode } = useContext(AppContext);
+
+    return (
+		<AppBar position="static">
+			<Toolbar>
+				<Typography sx={{ flexGrow: 1 }}>Todo</Typography>
+
+				{mode == "dark" ? (
+					<IconButton onClick={() => setMode("light")}>
+						<LightModeIcon />
+					</IconButton>
+				) : (
+					<IconButton onClick={() => setMode("dark")}>
+						<DarkModeIcon />
+					</IconButton>
+				)}
+			</Toolbar>
+		</AppBar>
+	);
 }
