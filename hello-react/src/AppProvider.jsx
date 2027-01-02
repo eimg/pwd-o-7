@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useMemo, useState } from "react";
 
 import App from "./App.jsx";
 
@@ -16,9 +16,11 @@ export const AppContext = createContext();
 export default function AppProvider() {
     const [mode, setMode] = useState("dark");
 
-    const theme = createTheme({
-		palette: { mode }
-	});
+    const theme = useMemo(() => {
+        return createTheme({
+            palette: { mode }
+        });
+    }, [mode]);
 
     return <AppContext.Provider value={{ mode, setMode }}>
 		<ThemeProvider theme={theme}>

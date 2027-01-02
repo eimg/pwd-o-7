@@ -4,6 +4,7 @@ import {
     LightMode as LightModeIcon,
     DarkMode as DarkModeIcon,
 } from "@mui/icons-material";
+
 import { useContext } from "react";
 
 import { AppContext } from "./AppProvider";
